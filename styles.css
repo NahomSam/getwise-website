@@ -1,0 +1,59 @@
+:root{
+  --cream:#fff3d6; --cream-2:#ffe9bd; --orange:#e87e22; --orange-dark:#b85c0e;
+  --navy:#1f3a5f; --ink:#26303b; --muted:#5a4632; --white:#fffdf7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--white);line-height:1.6}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:.5rem 1rem;z-index:10}
+.skip-link:focus{left:0}
+a{color:var(--orange-dark)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.site-header{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding:.6rem 5vw;background:var(--cream);border-bottom:3px solid var(--orange)}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--navy);font-weight:800;font-size:1.25rem}
+.brand img{border-radius:12px}
+.site-header nav{display:flex;flex-wrap:wrap;gap:1.1rem;align-items:center}
+.site-header nav a{color:var(--navy);text-decoration:none;font-weight:600}
+.site-header nav a:hover{text-decoration:underline}
+.nav-cta{background:var(--orange);color:#fff !important;padding:.45rem 1rem;border-radius:999px}
+.nav-cta:hover{background:var(--orange-dark);text-decoration:none !important}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:2rem;padding:4rem 5vw;background:linear-gradient(180deg,var(--cream),var(--white))}
+.hero-text{flex:1 1 420px;max-width:640px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--orange-dark);margin:0}
+h1{color:var(--navy);font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:.4rem 0 1rem}
+.lede{font-size:1.15rem}
+.hero-actions,.contact-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.4rem 0}
+.button{display:inline-block;padding:.8rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none}
+.button.primary{background:var(--orange);color:#fff}
+.button.primary:hover{background:var(--orange-dark)}
+.button.secondary{border:2px solid var(--navy);color:var(--navy)}
+.button.secondary:hover{background:var(--cream)}
+.hero-note{color:var(--muted);font-style:italic}
+.hero-logo{flex:0 1 360px;max-width:80vw;height:auto;border-radius:32px}
+.section{padding:3.5rem 5vw;max-width:1100px;margin:0 auto}
+.section.alt{background:var(--cream);max-width:none}
+.section.alt>*{max-width:1100px;margin-left:auto;margin-right:auto}
+h2{color:var(--navy);font-size:clamp(1.6rem,3.5vw,2.2rem);margin-top:0}
+.section-intro{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:1.5rem}
+.card{background:#fff;border:1px solid var(--cream-2);border-top:5px solid var(--orange);border-radius:16px;padding:1.4rem;box-shadow:0 2px 10px rgba(31,58,95,.06)}
+.card h3{color:var(--navy);margin-top:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);column-gap:3rem;row-gap:1.5rem;margin:2rem auto 0;padding-left:1.4rem}
+.steps li{padding:0 .25rem}
+@media(max-width:760px){.steps{grid-template-columns:1fr;row-gap:1.25rem}}
+.testimonial{background:var(--cream);border-left:6px solid var(--orange);border-radius:12px;padding:1.6rem;margin:1.5rem 0;font-size:1.05rem}
+.testimonial blockquote{margin:0}
+.testimonial figcaption{margin-top:1rem;font-weight:700;color:var(--navy)}
+details{background:#fff;border:1px solid var(--cream-2);border-radius:12px;padding:1rem 1.2rem;margin:.7rem auto}
+summary{font-weight:700;color:var(--navy);cursor:pointer}
+.contact-note{color:var(--muted)}
+.site-footer{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding:1.6rem 5vw;background:var(--navy);color:#fff}
+.site-footer img{border-radius:10px}
+.site-footer nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+.site-footer a{color:var(--cream-2);text-decoration:none;font-weight:600}
+.site-footer a:hover{text-decoration:underline}
+@media (max-width:640px){
+  .hero{padding-top:2.5rem}
+  .hero-logo{margin:0 auto}
+  .site-header{justify-content:center;text-align:center}
+}
