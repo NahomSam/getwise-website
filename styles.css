@@ -57,3 +57,49 @@ summary{font-weight:700;color:var(--navy);cursor:pointer}
   .hero-logo{margin:0 auto}
   .site-header{justify-content:center;text-align:center}
 }
+
+/* --- Dynamic upgrade 2026-12-11: animations (gw-anim marker) --- */
+.site-header{transition:box-shadow .3s ease;z-index:20}
+.site-header.scrolled{box-shadow:0 6px 24px rgba(31,58,95,.16)}
+.brand img{transition:transform .35s ease}
+.brand:hover img{transform:rotate(-6deg) scale(1.06)}
+.site-header nav a:not(.nav-cta){position:relative}
+.site-header nav a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:-4px;height:3px;width:0;background:var(--orange);border-radius:3px;transition:width .3s ease}
+.site-header nav a:not(.nav-cta):hover{text-decoration:none}
+.site-header nav a:not(.nav-cta):hover::after{width:100%}
+.hero{position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(10px)}
+.hero::before{width:420px;height:420px;right:-120px;top:-160px;background:radial-gradient(circle,rgba(232,126,34,.35),transparent 70%);animation:gw-drift 14s ease-in-out infinite alternate}
+.hero::after{width:340px;height:340px;left:-100px;bottom:-160px;background:radial-gradient(circle,rgba(31,58,95,.22),transparent 70%);animation:gw-drift 18s ease-in-out infinite alternate-reverse}
+@keyframes gw-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-40px,30px) scale(1.12)}}
+.hero-text,.hero-logo{position:relative;z-index:1}
+.js .hero-text>*{opacity:0;animation:gw-rise .8s ease forwards}
+.js .hero-text>*:nth-child(1){animation-delay:.05s}.js .hero-text>*:nth-child(2){animation-delay:.18s}
+.js .hero-text>*:nth-child(3){animation-delay:.32s}.js .hero-text>*:nth-child(4){animation-delay:.46s}
+.js .hero-text>*:nth-child(5){animation-delay:.6s}
+.js .hero-logo{opacity:0;animation:gw-rise .9s ease .35s forwards,gw-bob 5s ease-in-out 1.4s infinite}
+@keyframes gw-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gw-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(-1deg)}}
+.button{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.button:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(184,92,14,.28)}
+.button:active{transform:translateY(-1px)}
+.nav-cta{transition:transform .25s ease,background .25s ease}
+.nav-cta:hover{transform:translateY(-2px)}
+.card,.testimonial{transition:transform .3s ease,box-shadow .3s ease}
+.card:hover,.testimonial:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(31,58,95,.14)}
+.steps li{transition:transform .3s ease}
+.steps li:hover{transform:translateX(6px)}
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+details{transition:box-shadow .3s ease}
+details[open]{box-shadow:0 10px 24px rgba(31,58,95,.10)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--orange);transition:transform .3s ease;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+.faq-body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+  .js .hero-text>*,.js .hero-logo,.js .reveal{opacity:1 !important;transform:none !important}
+}
