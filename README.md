@@ -1,6 +1,6 @@
 # GetWise Tutoring website
 
-Source for [getwisetutors.com](https://getwisetutors.com) — affordable one-to-one online tutoring in Math, English and Coding for students from kindergarten to senior year, based in Addis Ababa, Ethiopia, working with families across US time zones.
+Source for [getwisetutors.com](https://getwisetutors.com) — affordable one-to-one online tutoring in Math, English, Coding and Science for students from kindergarten to senior year, based in Addis Ababa, Ethiopia, working with families across US time zones.
 
 ## What this is
 
